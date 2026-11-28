@@ -1,3 +1,6 @@
+// ضع true لإعادة اشتراط الإنترنت
+const ONLINE_CHECK_ENABLED = false;
+
 const { app, BrowserWindow, net } = require('electron');
 
 // عناوين فحص الاتصال (ترد بـ 204 بدون محتوى)، ويكفي أن يرد أحدها
@@ -11,7 +14,7 @@ const OFFLINE_EVERY_MS = 1000;     // فحص أسرع أثناء الانقطا�
 const FAILS_TO_GO_OFFLINE = 2;     // لا نعتبره منقطعاً إلا بعد فحصين فاشلين متتاليين
 
 // يُطبَّق دائماً في النسخة المبنية. وفي التطوير يُطبَّق أيضاً إلا إذا ضبطت SKIP_ONLINE_CHECK=1
-const enforced = () => app.isPackaged || String(process.env.SKIP_ONLINE_CHECK || '').trim() !== '1';
+const enforced = () => ONLINE_CHECK_ENABLED && (app.isPackaged || String(process.env.FORCE_ONLINE_CHECK || '').trim() === '1');
 
 let online = true;
 let failures = 0;
