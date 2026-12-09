@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="css/print.css" />
     <link rel="stylesheet" href="css/splash.css" />
     <link rel="stylesheet" href="css/scrollbar.css" />
+    <link rel="stylesheet" href="css/search.css" />
 
     <title>مصروفات كلية العمارة</title>
   </head>
@@ -76,6 +77,30 @@
           <button class="nav-link admin-only hidden" data-page="admin">
             الادمن
           </button>
+        </div>
+        <div class="nav-search" role="search">
+          <svg
+            class="nav-search-icon"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="nav-search-input"
+            placeholder="بحث... (Ctrl+F)"
+            autocomplete="off"
+            aria-label="بحث في المصروفات والمقبوضات"
+          />
         </div>
         <div class="user-box">
           <span class="user-name" id="current-user"></span>
@@ -1198,6 +1223,131 @@
       </main>
     </div>
 
+    <!-- ===== نافذة البحث ===== -->
+    <div
+      class="search-overlay hidden noprint"
+      id="search-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="نتائج البحث"
+    >
+      <div class="search-modal">
+        <div class="search-head">
+          <div class="search-field">
+            <svg
+              class="search-field-icon"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="اكتب للبحث: التفاصيل، الملاحظات، رقم الوصل، الجهة، المصدر، المبلغ، التاريخ..."
+              autocomplete="off"
+              aria-label="نص البحث"
+            />
+            <div class="search-spinner hidden" id="search-spinner"></div>
+          </div>
+          <button
+            type="button"
+            class="search-close"
+            id="search-close"
+            aria-label="إغلاق"
+            title="إغلاق (Esc)"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="search-tabs" id="search-tabs">
+          <button type="button" class="search-tab active" data-tab="all">
+            الكل <span class="search-count" id="search-count-all">0</span>
+          </button>
+          <button type="button" class="search-tab" data-tab="expenses">
+            المصروفات
+            <span class="search-count" id="search-count-expenses">0</span>
+          </button>
+          <button type="button" class="search-tab" data-tab="loans">
+            المقبوضات
+            <span class="search-count" id="search-count-loans">0</span>
+          </button>
+        </div>
+
+        <div class="search-body" id="search-body">
+          <div class="search-message" id="search-message">
+            اكتب كلمة للبحث في كل المصروفات والمقبوضات
+          </div>
+
+          <div class="search-section hidden" id="search-expenses">
+            <div class="search-section-head">
+              <h3>المصروفات</h3>
+              <span class="search-total" id="search-expenses-total"></span>
+            </div>
+            <div class="table-wrap">
+              <table class="table search-table">
+                <thead>
+                  <tr>
+                    <th>رقم الوصل</th>
+                    <th>المبلغ الكلي</th>
+                    <th>المدفوع نقداً</th>
+                    <th>المتبقي</th>
+                    <th>التاريخ</th>
+                    <th class="search-col-details">التفاصيل</th>
+                    <th>ملاحظات</th>
+                    <th>الجهة المستفيدة</th>
+                    <th class="center">الجهة القائمة بالصرف</th>
+                    <th class="center">مصدر الاستقطاع</th>
+                    <th>المحاسب</th>
+                  </tr>
+                </thead>
+                <tbody id="search-expenses-body"></tbody>
+              </table>
+            </div>
+            <p class="search-more hidden" id="search-expenses-more">
+              تظهر أحدث 200 نتيجة فقط، أضف كلمة أخرى لتضييق البحث
+            </p>
+          </div>
+
+          <div class="search-section hidden" id="search-loans">
+            <div class="search-section-head">
+              <h3>المقبوضات</h3>
+              <span class="search-total" id="search-loans-total"></span>
+            </div>
+            <div class="table-wrap">
+              <table class="table search-table">
+                <thead>
+                  <tr>
+                    <th>المبلغ</th>
+                    <th>التاريخ</th>
+                    <th class="center">المصدر</th>
+                    <th>المحاسب</th>
+                  </tr>
+                </thead>
+                <tbody id="search-loans-body"></tbody>
+              </table>
+            </div>
+            <p class="search-more hidden" id="search-loans-more">
+              تظهر أحدث 200 نتيجة فقط، أضف كلمة أخرى لتضييق البحث
+            </p>
+          </div>
+        </div>
+
+        <div class="search-foot">
+          اضغط على أي نتيجة لفتحها للتعديل · Esc للإغلاق
+        </div>
+      </div>
+    </div>
+
     <div class="toast noprint" id="toast" role="status"></div>
     <div
       class="net-overlay hidden noprint"
@@ -1282,6 +1432,7 @@
     <!-- التشغيل (يجب أن تبقى الأخيرة) -->
     <script src="js/app/splash.js"></script>
     <script src="js/app/nav.js"></script>
+    <script src="js/app/search.js"></script>
     <script src="js/app/auth.js"></script>
     <script src="js/app/main.js"></script>
   </body>
