@@ -17,6 +17,7 @@ A Windows desktop application for managing the finances of a university college:
 - **Receipts and funding sources**: record money received from each source and track what remains.
 - **Month-end cash balancing**: unspent cash is zeroed per funding source at the end of each month and deducted from the latest receipts of that source.
 - **Debts**: record debts and their settlements.
+- **Instant search**: a search box in the top bar searches expenses and receipts together while you type. Press `Ctrl+F` (or `Ctrl+K`) to open it and `Esc` to close it. Arabic letters are normalized (أ/إ/آ = ا, ة = ه, ى = ي), diacritics are ignored, Arabic-Indic digits and thousands separators are handled, and several words can be combined. Results are split into tabs (All, Expenses, Receipts), the matching text is highlighted, and clicking a result opens it for editing.
 - **Reports**: expenses report, receipts report, cash report by year and month, and a monthly summary. All reports can be printed or exported to Excel with filter arrows on the headers.
 - **Lists management**: beneficiaries, spenders and funding sources. Entries that already have records are archived rather than deleted.
 - **Backup and import**: save all data to a single password-encrypted backup file, and import it on another computer by merging with existing data or replacing it. A safety copy is made automatically before every import.
@@ -98,13 +99,13 @@ expenses_app/
 ├── recovery.js          recovery key hash (not committed)
 ├── main/                backend: window, session, connectivity, recovery
 │   ├── export/          Excel export
-│   ├── ipc/             IPC handlers (auth, expenses, loans, debts, reports, backup, ...)
-│   └── database/        SQLite schema, queries, cash sync, backup
+│   ├── ipc/             IPC handlers (auth, expenses, loans, debts, reports, backup, search, ...)
+│   └── database/        SQLite schema, queries, cash sync, backup, search
 └── renderer/            user interface
     ├── css/             stylesheets
     ├── js/core/         shared utilities
     ├── js/pages/        one file per page
-    ├── js/app/          navigation, login, network gate, splash screen
+    ├── js/app/          navigation, login, network gate, splash screen, search
     └── lib/             third-party libraries
 ```
 
@@ -139,6 +140,7 @@ Email: mohammedahmedkadhim@gmail.com
 - **القبوضات ومصادر التمويل**: تسجيل المبالغ المستلمة من كل مصدر ومتابعة المتبقي.
 - **تصفير الصندوق آخر الشهر**: يُصفَّر المبلغ غير المصروف لكل مصدر تمويل في نهاية الشهر ويُخصم من آخر قبوضات ذلك المصدر.
 - **الديون**: تسجيل الديون وتسديدها.
+- **البحث الفوري**: شريط بحث في الشريط العلوي يبحث في المصروفات والقبوضات معاً أثناء الكتابة. اضغط `Ctrl+F` (أو `Ctrl+K`) لفتحه و`Esc` لإغلاقه. يوحّد الحروف العربية (أ/إ/آ = ا، ة = ه، ى = ي) ويتجاهل التشكيل، ويقبل الأرقام العربية والفواصل في المبالغ، ويمكن البحث بأكثر من كلمة معاً. تظهر النتائج في تبويبات (الكل، المصروفات، القبوضات) مع تمييز الكلمة المطابقة، والضغط على أي نتيجة يفتحها للتعديل.
 - **التقارير**: تقرير المصروفات، وتقرير القبوضات، وتقرير الصندوق حسب السنة والشهر، وملخص شهري. يمكن طباعتها أو تصديرها إلى Excel مع أسهم التصفية في العناوين.
 - **إدارة القوائم**: الجهات المستفيدة والمنفقون ومصادر التمويل. ما كان له سجلات يُؤرشف ولا يُحذف نهائياً.
 - **النسخ الاحتياطي والاستيراد**: حفظ كل البيانات في ملف واحد مشفّر بكلمة مرور، واستيراده على حاسوب آخر بالدمج مع البيانات الحالية أو باستبدالها. وتُؤخذ نسخة أمان تلقائياً قبل كل استيراد.
@@ -220,13 +222,13 @@ expenses_app/
 ├── recovery.js          هاش مفتاح الاسترجاع (لا يُرفع)
 ├── main/                الجزء الخلفي: النافذة والجلسة والاتصال والاسترجاع
 │   ├── export/          تصدير Excel
-│   ├── ipc/             أوامر الاتصال (دخول، مصروفات، قبوضات، ديون، تقارير، نسخ احتياطي...)
-│   └── database/        جداول SQLite والاستعلامات وحساب الصندوق والنسخ الاحتياطي
+│   ├── ipc/             أوامر الاتصال (دخول، مصروفات، قبوضات، ديون، تقارير، نسخ احتياطي، بحث...)
+│   └── database/        جداول SQLite والاستعلامات وحساب الصندوق والنسخ الاحتياطي والبحث
 └── renderer/            الواجهة
     ├── css/             ملفات التنسيق
     ├── js/core/         أدوات مشتركة
     ├── js/pages/        ملف لكل صفحة
-    ├── js/app/          التنقل والدخول وفحص الإنترنت وشاشة البداية
+    ├── js/app/          التنقل والدخول وفحص الإنترنت وشاشة البداية والبحث
     └── lib/             مكتبات خارجية
 ```
 

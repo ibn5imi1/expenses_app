@@ -28,6 +28,9 @@ contextBridge.exposeInMainWorld('api', {
     getMonthCashReport: call('getMonthCashReport'), getMonthSummary: call('getMonthSummary'),
     getExpensesReport: call('getExpensesReport'), getLoansReport: call('getLoansReport'),
 
+    // البحث العام (شريط البحث في الأعلى)
+    searchAll: call('searchAll'),
+
     // النسخ الاحتياطي والاستيراد (الأدمن)
     getBackupInfo: call('getBackupInfo'),
     chooseBackupFolder: call('chooseBackupFolder'), runBackup: call('runBackup'),

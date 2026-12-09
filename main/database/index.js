@@ -22,4 +22,5 @@ module.exports = {
     ...require('./reports'),
     ...require('./users'),
     ...require('./backup'),
+    ...require('./search'),
 };
