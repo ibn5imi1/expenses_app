@@ -1,0 +1,1439 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="stylesheet" href="lib/flatpickr.min.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/navbar.css" />
+    <link rel="stylesheet" href="css/forms.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/network.css" />
+    <link rel="stylesheet" href="css/tables.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <link rel="stylesheet" href="css/login.css" />
+    <link rel="stylesheet" href="css/print.css" />
+    <link rel="stylesheet" href="css/splash.css" />
+    <link rel="stylesheet" href="css/scrollbar.css" />
+    <link rel="stylesheet" href="css/search.css" />
+
+    <title>مصروفات كلية العمارة</title>
+  </head>
+  <body>
+    <!-- ===== شاشة الدخول ===== -->
+    <div class="login-screen" id="login-screen">
+      <div class="login-box">
+        <h1>مصروفات كلية العمارة</h1>
+        <p>تسجيل الدخول</p>
+        <form id="login-form" class="stack" novalidate>
+          <div class="field">
+            <label for="login-username">اسم المستخدم</label>
+            <input type="text" id="login-username" autocomplete="username" />
+          </div>
+
+          <div class="field">
+            <label for="login-password">كلمة المرور</label>
+            <input
+              type="password"
+              id="login-password"
+              autocomplete="current-password"
+            />
+          </div>
+          <div class="hidden" id="login-error"></div>
+          <button type="submit" class="btn" id="login-submit">دخول</button>
+        </form>
+        <div class="login-credit">برمجة وتطوير: <strong>محمد احمد</strong></div>
+      </div>
+    </div>
+
+    <div id="app" class="hidden">
+      <!-- ===== النافبار ===== -->
+      <nav class="navbar">
+        <span class="brand">مصروفات كلية العمارة</span>
+        <div class="nav-links">
+          <button class="nav-link" data-page="expenses">المصروفات</button>
+          <button class="nav-link" data-page="cash">القاصة</button>
+          <button class="nav-link" data-page="loans">المقبوضات</button>
+          <button class="nav-link" data-page="debts">الديون</button>
+          <button class="nav-link" data-page="destinations">
+            الجهات المستفيدة
+          </button>
+          <button class="nav-link" data-page="spenders">
+            الجهات القائمة بالصرف
+          </button>
+          <button class="nav-link" data-page="summary">الخلاصة</button>
+          <button class="nav-link" data-page="expenses-report">
+            كشف المصروفات
+          </button>
+          <button class="nav-link" data-page="loans-report">
+            كشف المقبوضات
+          </button>
+          <button class="nav-link" id="refresh-btn">تحديث البيانات</button>
+          <button class="nav-link" data-page="settings">الاعدادات</button>
+          <button class="nav-link admin-only hidden" data-page="admin">
+            الادمن
+          </button>
+        </div>
+        <div class="nav-search" role="search">
+          <svg
+            class="nav-search-icon"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="nav-search-input"
+            placeholder="بحث... (Ctrl+F)"
+            autocomplete="off"
+            aria-label="بحث في المصروفات والمقبوضات"
+          />
+        </div>
+        <div class="user-box">
+          <span class="user-name" id="current-user"></span>
+          <button class="btn btn-light btn-small" id="logout-btn">
+            تسجيل الخروج
+          </button>
+        </div>
+      </nav>
+
+      <main>
+        <!-- ضع هذا الكتلة داخل <body> في index.html، مباشرة بعد وسم <body> -->
+        <div class="splash hidden" id="splash" aria-label="شاشة البداية">
+          <svg
+            class="splash-logo"
+            viewBox="0 0 1024 1024"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="sp-green" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#247060" />
+                <stop offset="1" stop-color="#17463a" />
+              </linearGradient>
+              <filter
+                id="sp-shadow"
+                x="-30%"
+                y="-30%"
+                width="160%"
+                height="170%"
+              >
+                <feDropShadow
+                  dx="6"
+                  dy="18"
+                  stdDeviation="14"
+                  flood-color="#000"
+                  flood-opacity="0.35"
+                />
+              </filter>
+            </defs>
+            <rect
+              class="splash-tile"
+              x="0"
+              y="0"
+              width="1024"
+              height="1024"
+              rx="230"
+              fill="url(#sp-green)"
+            />
+            <rect
+              class="splash-bar b1"
+              x="190"
+              y="550"
+              width="130"
+              height="210"
+              rx="26"
+              fill="#fff"
+            />
+            <rect
+              class="splash-bar b2"
+              x="372"
+              y="430"
+              width="130"
+              height="330"
+              rx="26"
+              fill="#fff"
+            />
+            <rect
+              class="splash-bar b3"
+              x="554"
+              y="290"
+              width="130"
+              height="470"
+              rx="26"
+              fill="#fff"
+            />
+            <rect
+              class="splash-line"
+              x="150"
+              y="788"
+              width="724"
+              height="24"
+              rx="12"
+              fill="#fff"
+              fill-opacity="0.8"
+            />
+            <g class="splash-coin" filter="url(#sp-shadow)">
+              <g class="splash-coin-inner">
+                <circle cx="700" cy="330" r="170" fill="#a07618" />
+                <circle cx="700" cy="330" r="156" fill="#dbaa3a" />
+                <circle
+                  cx="700"
+                  cy="330"
+                  r="126"
+                  fill="none"
+                  stroke="#a07618"
+                  stroke-width="10"
+                />
+                <rect
+                  x="688"
+                  y="252"
+                  width="24"
+                  height="156"
+                  rx="10"
+                  fill="#a07618"
+                />
+                <polygon
+                  points="638,300 762,278 762,306 638,328"
+                  fill="#a07618"
+                />
+                <polygon
+                  points="638,358 762,336 762,364 638,386"
+                  fill="#a07618"
+                />
+              </g>
+            </g>
+          </svg>
+
+          <h1 class="splash-title">مصروفات كلية العمارة</h1>
+
+          <div class="splash-credit">
+            <div class="by">برمجة وتطوير: محمد أحمد</div>
+            <div class="contact">
+              <span>mohammedahmedkadhim@gmail.com</span>
+              <span>07770860343</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== المصروفات ===== -->
+        <section class="page" id="page-expenses">
+          <div class="card">
+            <h2>إضافة مصروف</h2>
+            <form id="expense-form" class="form-grid cols-3" novalidate>
+              <div class="field">
+                <label for="expense-amount">المبلغ الكلي</label>
+                <input
+                  type="text"
+                  id="expense-amount"
+                  inputmode="decimal"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="field">
+                <label for="expense-paid"
+                  >المدفوع نقداً (الباقي يُسجَّل ديناً تلقائياً)</label
+                >
+                <input
+                  type="text"
+                  id="expense-paid"
+                  inputmode="decimal"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="field">
+                <label for="expense-date">التاريخ</label>
+                <input type="text" id="expense-date" />
+              </div>
+              <div class="field">
+                <label for="expense-receipt">رقم الوصل</label>
+                <input type="text" id="expense-receipt" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="expense-destination">الجهة المستفيدة</label>
+                <select id="expense-destination"></select>
+              </div>
+              <div class="field">
+                <label for="expense-spender">الجهة القائمة بالصرف</label>
+                <select id="expense-spender"></select>
+              </div>
+              <div class="field">
+                <label for="expense-source">مصدر الاستقطاع</label>
+                <select id="expense-source"></select>
+              </div>
+              <div class="field span-2">
+                <label for="expense-note">ملاحظات</label>
+                <input type="text" id="expense-note" />
+              </div>
+              <div class="field span-full">
+                <label for="expense-details">التفاصيل</label>
+                <textarea id="expense-details" rows="3"></textarea>
+              </div>
+
+              <div class="form-error span-full hidden" id="expense-error"></div>
+
+              <div class="form-actions span-full">
+                <button type="submit" class="btn" id="expense-submit">
+                  حفظ المصروف
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-light hidden"
+                  id="expense-cancel"
+                >
+                  إلغاء التعديل
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card card-wide">
+            <h2>آخر 100 مصروف</h2>
+            <div class="table-wrap">
+              <table class="table table-wide">
+                <thead>
+                  <tr>
+                    <th class="col-e-receipt">رقم الوصل</th>
+                    <th class="col-e-amount">المبلغ الكلي</th>
+                    <th class="col-e-paid">المدفوع نقداً</th>
+                    <th class="col-e-rem">المتبقي</th>
+                    <th class="col-e-date">التاريخ</th>
+                    <th class="col-e-details">التفاصيل</th>
+                    <th class="col-e-note">ملاحظات</th>
+                    <th class="col-e-dest">الجهة المستفيدة</th>
+                    <th class="col-e-spender center">الجهة القائمة بالصرف</th>
+                    <th class="col-e-source center">مصدر الاستقطاع</th>
+                    <th class="col-e-acc">المحاسب</th>
+                    <th class="col-e-actions center">تعديل / حذف</th>
+                  </tr>
+                </thead>
+                <tbody id="expenses-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== المقبوضات ===== -->
+        <section class="page hidden" id="page-loans">
+          <div class="card">
+            <h2>إضافة مقبوض</h2>
+            <form id="loan-form" class="form-grid cols-3" novalidate>
+              <div class="field">
+                <label for="loan-amount">المبلغ</label>
+                <input
+                  type="text"
+                  id="loan-amount"
+                  inputmode="decimal"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="field">
+                <label for="loan-date">التاريخ</label>
+                <input type="text" id="loan-date" />
+              </div>
+              <div class="field">
+                <label for="loan-source">المصدر</label>
+                <select id="loan-source"></select>
+              </div>
+
+              <div class="form-error span-full hidden" id="loan-error"></div>
+
+              <div class="form-actions span-full">
+                <button type="submit" class="btn" id="loan-submit">
+                  حفظ المقبوض
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-light hidden"
+                  id="loan-cancel"
+                >
+                  إلغاء التعديل
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2>المصادر</h2>
+            <form id="source-add-form" class="inline-form" novalidate>
+              <div class="field">
+                <label for="source-add-name">اسم المصدر الجديد</label>
+                <input type="text" id="source-add-name" autocomplete="off" />
+              </div>
+              <button type="submit" class="btn">إضافة المصدر</button>
+            </form>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th class="col-src-name">المصدر</th>
+                    <th class="col-src-count">حركات هذا الشهر</th>
+                    <th class="col-src-actions center">حذف</th>
+                  </tr>
+                </thead>
+                <tbody id="sources-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <h2>آخر 100 مقبوض</h2>
+            <div class="table-wrap">
+              <table class="table table-mid">
+                <thead>
+                  <tr>
+                    <th class="col-l-amount">المبلغ</th>
+                    <th class="col-l-date">التاريخ</th>
+                    <th class="col-l-source center">المصدر</th>
+                    <th class="col-l-acc">المحاسب</th>
+                    <th class="col-l-actions center">تعديل / حذف</th>
+                  </tr>
+                </thead>
+                <tbody id="loans-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== الديون ===== -->
+        <section class="page hidden" id="page-debts">
+          <div class="card noprint">
+            <div class="mode-switch">
+              <button type="button" class="btn" id="debts-tab-list">
+                كشف الديون
+              </button>
+              <button type="button" class="btn btn-light" id="debts-tab-pay">
+                تسديد الديون
+              </button>
+            </div>
+          </div>
+
+          <div id="debts-view-list">
+            <div class="card noprint">
+              <h2>كشف الديون حسب الجهة</h2>
+              <form id="debts-report-form" class="report-form" novalidate>
+                <div class="report-group span-full">
+                  <span class="group-label"
+                    >الجهات الدائنة (يمكن اختيار أكثر من جهة)</span
+                  >
+                  <div class="check-list" id="debts-report-creditors"></div>
+                  <div class="check-actions">
+                    <button
+                      type="button"
+                      class="link-btn"
+                      id="debts-report-all"
+                    >
+                      تحديد الكل
+                    </button>
+                    <button
+                      type="button"
+                      class="link-btn"
+                      id="debts-report-none"
+                    >
+                      إلغاء التحديد
+                    </button>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn">عرض الكشف</button>
+                </div>
+              </form>
+              <div class="hidden" id="debts-report-error"></div>
+            </div>
+
+            <div class="card card-wide hidden" id="debts-report-result">
+              <div class="report-head">
+                <div>
+                  <h2 id="debts-report-title"></h2>
+                  <p class="report-sub" id="debts-report-subtitle"></p>
+                </div>
+                <div class="report-buttons noprint">
+                  <button
+                    type="button"
+                    class="btn btn-light"
+                    id="debts-report-print"
+                  >
+                    طباعة
+                  </button>
+                  <button type="button" class="btn" id="debts-report-excel">
+                    تصدير Excel
+                  </button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="table table-debts table-debts-report">
+                  <thead>
+                    <tr>
+                      <th class="col-d-dest">الجهة الدائنة</th>
+                      <th class="col-d-receipt">رقم الوصل</th>
+                      <th class="col-d-amount">المبلغ الكلي</th>
+                      <th class="col-d-paid">المدفوع نقداً</th>
+                      <th class="col-d-rem">المتبقي</th>
+                      <th class="col-d-date">التاريخ</th>
+                      <th class="col-d-details">التفاصيل</th>
+                      <th class="col-d-spender center">الجهة القائمة بالصرف</th>
+                      <th class="col-d-acc">المحاسب</th>
+                    </tr>
+                  </thead>
+                  <tbody id="debts-report-body"></tbody>
+                  <tfoot>
+                    <tr>
+                      <td colspan="4">المجموع</td>
+                      <td id="debts-report-total"></td>
+                      <td colspan="4"></td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="report-head">
+                <div>
+                  <h2>ملخص الديون</h2>
+                  <p class="report-sub" id="debts-subtitle"></p>
+                </div>
+                <div class="report-buttons noprint">
+                  <button type="button" class="btn btn-light" id="debts-print">
+                    طباعة
+                  </button>
+                  <button type="button" class="btn" id="debts-excel">
+                    تصدير Excel
+                  </button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th class="col-debt-name">الجهة الدائنة</th>
+                      <th class="col-debt-total">مجموع الديون</th>
+                    </tr>
+                  </thead>
+                  <tbody id="debts-body"></tbody>
+                  <tfoot>
+                    <tr>
+                      <td>المجموع</td>
+                      <td id="debts-total"></td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="debts-view-pay" class="hidden">
+            <div class="card noprint">
+              <h2>تسديد الديون</h2>
+              <div class="field medium-field">
+                <label for="debt-creditor">الجهة الدائنة</label>
+                <select id="debt-creditor"></select>
+              </div>
+            </div>
+
+            <div class="card card-wide hidden" id="debt-items-card">
+              <div class="report-head">
+                <div>
+                  <h2 id="debt-items-title"></h2>
+                  <p class="report-sub" id="debt-items-subtitle"></p>
+                </div>
+                <div class="report-buttons noprint">
+                  <button
+                    type="button"
+                    class="btn btn-light"
+                    id="debt-items-print"
+                  >
+                    طباعة
+                  </button>
+                  <button type="button" class="btn" id="debt-items-excel">
+                    تصدير Excel
+                  </button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="table table-debts table-debts-items">
+                  <thead>
+                    <tr>
+                      <th class="col-d-receipt">رقم الوصل</th>
+                      <th class="col-d-amount">المبلغ الكلي</th>
+                      <th class="col-d-paid">المدفوع نقداً</th>
+                      <th class="col-d-rem">المتبقي</th>
+                      <th class="col-d-date">التاريخ</th>
+                      <th class="col-d-details">التفاصيل</th>
+                      <th class="col-d-spender center">الجهة القائمة بالصرف</th>
+                      <th class="col-d-acc">المحاسب</th>
+                      <th class="col-d-actions center noprint">تسديد</th>
+                    </tr>
+                  </thead>
+                  <tbody id="debt-items-body"></tbody>
+                  <tfoot>
+                    <tr>
+                      <td colspan="3">المجموع</td>
+                      <td id="debt-items-total"></td>
+                      <td colspan="4"></td>
+                      <td class="noprint"></td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+
+              <form
+                id="debt-pay-form"
+                class="report-form pay-form noprint hidden"
+                novalidate
+              >
+                <p class="report-sub span-full" id="debt-pay-info"></p>
+                <div class="field">
+                  <label for="debt-pay-amount">مبلغ التسديد</label>
+                  <input
+                    type="text"
+                    id="debt-pay-amount"
+                    inputmode="decimal"
+                    autocomplete="off"
+                  />
+                </div>
+                <div class="field">
+                  <label for="debt-pay-date">تاريخ التسديد</label>
+                  <input type="text" id="debt-pay-date" />
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn">تأكيد التسديد</button>
+                  <button
+                    type="button"
+                    class="btn btn-light"
+                    id="debt-pay-cancel"
+                  >
+                    إلغاء
+                  </button>
+                </div>
+                <div
+                  class="form-error span-full hidden"
+                  id="debt-pay-error"
+                ></div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== القاصة ===== -->
+        <section class="page hidden" id="page-cash">
+          <div class="card noprint">
+            <h2>القاصة</h2>
+            <form id="cash-form" class="inline-form period-form" novalidate>
+              <div class="field">
+                <label for="cash-year">السنة</label>
+                <input
+                  type="number"
+                  id="cash-year"
+                  min="2000"
+                  max="2100"
+                  inputmode="numeric"
+                />
+              </div>
+              <div class="field">
+                <label for="cash-month">الشهر</label>
+                <select id="cash-month"></select>
+              </div>
+              <button type="submit" class="btn">كشف</button>
+            </form>
+            <div class="hidden" id="cash-error"></div>
+          </div>
+
+          <div class="card">
+            <div class="report-head">
+              <div>
+                <h2 id="cash-title"></h2>
+                <p class="report-sub" id="cash-subtitle"></p>
+              </div>
+              <div class="report-buttons noprint">
+                <button type="button" class="btn btn-light" id="cash-print">
+                  طباعة
+                </button>
+                <button type="button" class="btn" id="cash-excel">
+                  تصدير Excel
+                </button>
+              </div>
+            </div>
+            <p class="cash-hint" id="cash-hint"></p>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th class="col-cash-type">المصدر</th>
+                    <th class="col-cash-num">صافي المقبوضات</th>
+                    <th class="col-cash-num">المصروف منها</th>
+                    <th class="col-cash-num">المتبقي</th>
+                  </tr>
+                </thead>
+                <tbody id="cash-body"></tbody>
+                <tfoot>
+                  <tr>
+                    <td>المجموع</td>
+                    <td id="cash-total-loans"></td>
+                    <td id="cash-total-spent"></td>
+                    <td id="cash-total-remaining"></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== الجهات المستفيدة ===== -->
+        <section class="page hidden" id="page-destinations">
+          <div class="card">
+            <h2>إضافة جهة مستفيدة</h2>
+            <form id="ben-form" class="inline-form" novalidate>
+              <div class="field">
+                <label for="ben-name">اسم الجهة المستفيدة</label>
+                <input type="text" id="ben-name" autocomplete="off" />
+              </div>
+              <button type="submit" class="btn" id="ben-submit">
+                إضافة الجهة
+              </button>
+              <button
+                type="button"
+                class="btn btn-light hidden"
+                id="ben-cancel"
+              >
+                إلغاء
+              </button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2>الجهات المستفيدة</h2>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th class="col-n-name">الجهة المستفيدة</th>
+                    <th class="col-n-count">عدد المصروفات</th>
+                    <th class="col-n-total">مجموع المصروفات</th>
+                    <th class="col-n-actions center">تعديل / حذف</th>
+                  </tr>
+                </thead>
+                <tbody id="ben-body"></tbody>
+                <tfoot>
+                  <tr>
+                    <td>المجموع</td>
+                    <td id="ben-total-count"></td>
+                    <td id="ben-total-sum"></td>
+                    <td></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== الجهات القائمة بالصرف ===== -->
+        <section class="page hidden" id="page-spenders">
+          <div class="card noprint">
+            <h2>إضافة جهة قائمة بالصرف</h2>
+            <form id="spn-add-form" class="inline-form" novalidate>
+              <div class="field">
+                <label for="spn-add-name">اسم الجهة القائمة بالصرف</label>
+                <input type="text" id="spn-add-name" autocomplete="off" />
+              </div>
+              <button type="submit" class="btn">إضافة الجهة</button>
+            </form>
+          </div>
+
+          <div class="card noprint">
+            <h2>كشف الجهات القائمة بالصرف</h2>
+            <form id="spn-form" class="inline-form period-form" novalidate>
+              <div class="field">
+                <label for="spn-year">السنة</label>
+                <input
+                  type="number"
+                  id="spn-year"
+                  min="2000"
+                  max="2100"
+                  inputmode="numeric"
+                />
+              </div>
+              <div class="field">
+                <label for="spn-month">الشهر</label>
+                <select id="spn-month"></select>
+              </div>
+              <button type="submit" class="btn">عرض الكشف</button>
+            </form>
+            <div class="hidden" id="spn-error"></div>
+          </div>
+
+          <div class="card">
+            <div class="report-head">
+              <div>
+                <h2 id="spn-title"></h2>
+                <p class="report-sub" id="spn-subtitle"></p>
+              </div>
+              <div class="report-buttons noprint">
+                <button type="button" class="btn btn-light" id="spn-print">
+                  طباعة
+                </button>
+                <button type="button" class="btn" id="spn-excel">
+                  تصدير Excel
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th class="col-spn-name">الجهة القائمة بالصرف</th>
+                    <th class="col-spn-count">عدد المصروفات</th>
+                    <th class="col-spn-total">مجموع المصروفات</th>
+                    <th class="col-spn-actions center noprint">حذف</th>
+                  </tr>
+                </thead>
+                <tbody id="spn-body"></tbody>
+                <tfoot>
+                  <tr>
+                    <td>المجموع</td>
+                    <td id="spn-total-count"></td>
+                    <td id="spn-total-sum"></td>
+                    <td class="noprint"></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== الخلاصة ===== -->
+        <section class="page hidden" id="page-summary">
+          <div class="card noprint">
+            <h2>الخلاصة</h2>
+            <form id="summary-form" class="inline-form period-form" novalidate>
+              <div class="field">
+                <label for="summary-year">السنة</label>
+                <input
+                  type="number"
+                  id="summary-year"
+                  min="2000"
+                  max="2100"
+                  inputmode="numeric"
+                />
+              </div>
+              <div class="field">
+                <label for="summary-month">الشهر</label>
+                <select id="summary-month"></select>
+              </div>
+              <button type="submit" class="btn">عرض الخلاصة</button>
+            </form>
+            <div class="hidden" id="summary-error"></div>
+          </div>
+
+          <div class="card">
+            <div class="report-head">
+              <div>
+                <h2 id="summary-title"></h2>
+                <p class="report-sub" id="summary-subtitle"></p>
+              </div>
+              <div class="report-buttons noprint">
+                <button type="button" class="btn btn-light" id="summary-print">
+                  طباعة
+                </button>
+                <button type="button" class="btn" id="summary-excel">
+                  تصدير Excel
+                </button>
+              </div>
+            </div>
+
+            <div class="stats">
+              <div class="stat">
+                <span class="stat-label">مجموع المصروفات</span>
+                <strong class="stat-value" id="summary-expenses"></strong>
+              </div>
+              <div class="stat">
+                <span class="stat-label">مجموع المقبوضات</span>
+                <strong class="stat-value" id="summary-loans"></strong>
+              </div>
+              <div class="stat stat-main">
+                <span class="stat-label"
+                  >المجموع الكلي (المصروفات − المقبوضات)</span
+                >
+                <strong class="stat-value" id="summary-total"></strong>
+              </div>
+            </div>
+            <p class="summary-hint" id="summary-hint"></p>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th class="col-sum-name">الجهة المستفيدة</th>
+                    <th class="col-sum-count">عدد المصروفات</th>
+                    <th class="col-sum-total">المجموع</th>
+                  </tr>
+                </thead>
+                <tbody id="summary-body"></tbody>
+                <tfoot>
+                  <tr>
+                    <td>الإجمالي</td>
+                    <td id="summary-total-count"></td>
+                    <td id="summary-total-sum"></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== كشف المصروفات ===== -->
+        <section class="page hidden" id="page-expenses-report">
+          <div class="card noprint">
+            <div class="mode-switch">
+              <button type="button" class="btn" id="exp-tab-dest">
+                حسب الجهة المستفيدة
+              </button>
+              <button type="button" class="btn btn-light" id="exp-tab-spender">
+                حسب الجهة القائمة بالصرف
+              </button>
+            </div>
+          </div>
+
+          <div class="card noprint">
+            <h2 id="expenses-report-heading">
+              كشف المصروفات حسب الجهة المستفيدة
+            </h2>
+            <form id="expenses-report-form" class="report-form" novalidate>
+              <div class="report-group span-full" id="report-dest-group">
+                <span class="group-label"
+                  >الجهات المستفيدة (يمكن اختيار أكثر من جهة)</span
+                >
+                <div class="check-list" id="report-destinations"></div>
+                <div class="check-actions">
+                  <button type="button" class="link-btn" id="report-dest-all">
+                    تحديد الكل
+                  </button>
+                  <button type="button" class="link-btn" id="report-dest-none">
+                    إلغاء التحديد
+                  </button>
+                </div>
+              </div>
+
+              <div
+                class="report-group span-full hidden"
+                id="report-spender-group"
+              >
+                <span class="group-label"
+                  >الجهات القائمة بالصرف (يمكن اختيار أكثر من جهة)</span
+                >
+                <div class="check-list" id="report-spenders"></div>
+                <div class="check-actions">
+                  <button type="button" class="link-btn" id="report-spn-all">
+                    تحديد الكل
+                  </button>
+                  <button type="button" class="link-btn" id="report-spn-none">
+                    إلغاء التحديد
+                  </button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="exp-from">من تاريخ</label>
+                <input type="text" id="exp-from" />
+              </div>
+              <div class="field">
+                <label for="exp-to">إلى تاريخ</label>
+                <input type="text" id="exp-to" />
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn">عرض الكشف</button>
+              </div>
+            </form>
+            <div class="hidden" id="expenses-report-error"></div>
+          </div>
+
+          <div class="card card-wide hidden" id="expenses-report-result">
+            <div class="report-head">
+              <div>
+                <h2 id="expenses-report-title"></h2>
+                <p class="report-sub" id="expenses-report-subtitle"></p>
+              </div>
+              <div class="report-buttons noprint">
+                <button
+                  type="button"
+                  class="btn btn-light"
+                  id="expenses-report-print"
+                >
+                  طباعة
+                </button>
+                <button type="button" class="btn" id="expenses-report-excel">
+                  تصدير Excel
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table table-wide">
+                <thead>
+                  <tr>
+                    <th class="col-e-receipt">رقم الوصل</th>
+                    <th class="col-e-amount">المبلغ الكلي</th>
+                    <th class="col-e-paid">المدفوع نقداً</th>
+                    <th class="col-e-rem">المتبقي</th>
+                    <th class="col-e-date">التاريخ</th>
+                    <th class="col-e-details">التفاصيل</th>
+                    <th class="col-e-note">ملاحظات</th>
+                    <th class="col-e-dest">الجهة المستفيدة</th>
+                    <th class="col-e-spender center">الجهة القائمة بالصرف</th>
+                    <th class="col-e-source center">مصدر الاستقطاع</th>
+                    <th class="col-e-acc">المحاسب</th>
+                    <th class="col-e-actions center noprint">تعديل / حذف</th>
+                  </tr>
+                </thead>
+                <tbody id="expenses-report-body"></tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="2" id="expenses-report-count"></td>
+                    <td id="expenses-report-total"></td>
+                    <td colspan="8">
+                      المجموع = المصروف نقداً فعلياً (كل تسديد يُحسب بمبلغه فقط)
+                    </td>
+                    <td class="noprint"></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== كشف المقبوضات حسب المصدر ===== -->
+        <section class="page hidden" id="page-loans-report">
+          <div class="card noprint">
+            <h2>كشف المقبوضات حسب المصدر</h2>
+            <form id="loans-report-form" class="report-form" novalidate>
+              <div class="report-group span-full">
+                <span class="group-label"
+                  >المصادر (يمكن اختيار أكثر من مصدر)</span
+                >
+                <div class="check-list" id="report-sources"></div>
+                <div class="check-actions">
+                  <button type="button" class="link-btn" id="report-source-all">
+                    تحديد الكل
+                  </button>
+                  <button
+                    type="button"
+                    class="link-btn"
+                    id="report-source-none"
+                  >
+                    إلغاء التحديد
+                  </button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="loan-from">من تاريخ</label>
+                <input type="text" id="loan-from" />
+              </div>
+              <div class="field">
+                <label for="loan-to">إلى تاريخ</label>
+                <input type="text" id="loan-to" />
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn">عرض الكشف</button>
+              </div>
+            </form>
+            <div class="hidden" id="loans-report-error"></div>
+          </div>
+
+          <div class="card hidden" id="loans-report-result">
+            <div class="report-head">
+              <div>
+                <h2 id="loans-report-title"></h2>
+                <p class="report-sub" id="loans-report-subtitle"></p>
+              </div>
+              <div class="report-buttons noprint">
+                <button
+                  type="button"
+                  class="btn btn-light"
+                  id="loans-report-print"
+                >
+                  طباعة
+                </button>
+                <button type="button" class="btn" id="loans-report-excel">
+                  تصدير Excel
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table table-mid">
+                <thead>
+                  <tr>
+                    <th class="col-l-amount">المبلغ</th>
+                    <th class="col-l-date">التاريخ</th>
+                    <th class="col-l-source center">المصدر</th>
+                    <th class="col-l-acc">المحاسب</th>
+                    <th class="col-l-actions center noprint">تعديل / حذف</th>
+                  </tr>
+                </thead>
+                <tbody id="loans-report-body"></tbody>
+                <tfoot>
+                  <tr>
+                    <td id="loans-report-total"></td>
+                    <td colspan="3" id="loans-report-count"></td>
+                    <td class="noprint"></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== الإعدادات ===== -->
+        <section class="page hidden" id="page-settings">
+          <div class="card narrow">
+            <h2>تغيير كلمة المرور</h2>
+            <form id="password-form" class="stack" novalidate>
+              <div class="field">
+                <label for="old-password">كلمة المرور الحالية</label>
+                <input
+                  type="password"
+                  id="old-password"
+                  autocomplete="current-password"
+                />
+              </div>
+              <div class="field">
+                <label for="new-password">كلمة المرور الجديدة</label>
+                <input
+                  type="password"
+                  id="new-password"
+                  autocomplete="new-password"
+                />
+              </div>
+              <div class="field">
+                <label for="confirm-password">تأكيد كلمة المرور الجديدة</label>
+                <input
+                  type="password"
+                  id="confirm-password"
+                  autocomplete="new-password"
+                />
+              </div>
+              <div class="hidden" id="password-error"></div>
+              <div class="form-actions">
+                <button type="submit" class="btn">تغيير كلمة المرور</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ===== الأدمن ===== -->
+        <section class="page hidden" id="page-admin">
+          <div class="card narrow">
+            <h2 id="accountant-form-title">إضافة محاسب</h2>
+            <form id="accountant-form" class="stack" novalidate>
+              <div class="field">
+                <label for="accountant-name"
+                  >الاسم (يظهر في سجلات الإضافة والتعديل)</label
+                >
+                <input type="text" id="accountant-name" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="accountant-username">اسم المستخدم</label>
+                <input
+                  type="text"
+                  id="accountant-username"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="field">
+                <label for="accountant-password" id="accountant-password-label"
+                  >كلمة المرور</label
+                >
+                <input
+                  type="password"
+                  id="accountant-password"
+                  autocomplete="new-password"
+                />
+              </div>
+              <div class="hidden" id="accountant-error"></div>
+              <div class="form-actions">
+                <button type="submit" class="btn" id="accountant-submit">
+                  إضافة المحاسب
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-light hidden"
+                  id="accountant-cancel"
+                >
+                  إلغاء التعديل
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card medium">
+            <h2>المستخدمون</h2>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th class="col-acc-name">الاسم</th>
+                    <th class="col-acc-user">اسم المستخدم</th>
+                    <th class="col-acc-role center">الصلاحية</th>
+                    <th class="col-acc-actions"></th>
+                  </tr>
+                </thead>
+                <tbody id="accountants-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card medium">
+            <h2>النسخ الاحتياطي ونقل البيانات</h2>
+            <p class="backup-info" id="backup-info"></p>
+            <div class="backup-grid">
+              <div class="backup-box">
+                <h3>حفظ نسخة احتياطية</h3>
+                <p class="hint">
+                  يحفظ كل البيانات (المصروفات والمقبوضات والديون والجهات
+                  والمستخدمين) في ملف واحد داخل مجلد أو فلاشة تختارها.
+                </p>
+                <button type="button" class="btn" id="backup-save">
+                  حفظ نسخة احتياطية
+                </button>
+              </div>
+              <div class="backup-box">
+                <h3>استيراد بيانات جديدة</h3>
+                <p class="hint">
+                  اختر ملف نسخة احتياطية (من هذا الجهاز أو من جهاز آخر)، ثم
+                  اختر: إضافتها فوق البيانات الحالية، أو حذف القديم واستبداله
+                  بها.
+                </p>
+                <button type="button" class="btn btn-light" id="backup-import">
+                  استيراد بيانات جديدة
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ===== نافذة البحث ===== -->
+    <div
+      class="search-overlay hidden noprint"
+      id="search-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="نتائج البحث"
+    >
+      <div class="search-modal">
+        <div class="search-head">
+          <div class="search-field">
+            <svg
+              class="search-field-icon"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="اكتب للبحث: التفاصيل، الملاحظات، رقم الوصل، الجهة، المصدر، المبلغ، التاريخ..."
+              autocomplete="off"
+              aria-label="نص البحث"
+            />
+            <div class="search-spinner hidden" id="search-spinner"></div>
+          </div>
+          <button
+            type="button"
+            class="search-close"
+            id="search-close"
+            aria-label="إغلاق"
+            title="إغلاق (Esc)"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="search-tabs" id="search-tabs">
+          <button type="button" class="search-tab active" data-tab="all">
+            الكل <span class="search-count" id="search-count-all">0</span>
+          </button>
+          <button type="button" class="search-tab" data-tab="expenses">
+            المصروفات
+            <span class="search-count" id="search-count-expenses">0</span>
+          </button>
+          <button type="button" class="search-tab" data-tab="loans">
+            المقبوضات
+            <span class="search-count" id="search-count-loans">0</span>
+          </button>
+        </div>
+
+        <div class="search-body" id="search-body">
+          <div class="search-message" id="search-message">
+            اكتب كلمة للبحث في كل المصروفات والمقبوضات
+          </div>
+
+          <div class="search-section hidden" id="search-expenses">
+            <div class="search-section-head">
+              <h3>المصروفات</h3>
+              <span class="search-total" id="search-expenses-total"></span>
+            </div>
+            <div class="table-wrap">
+              <table class="table search-table">
+                <thead>
+                  <tr>
+                    <th>رقم الوصل</th>
+                    <th>المبلغ الكلي</th>
+                    <th>المدفوع نقداً</th>
+                    <th>المتبقي</th>
+                    <th>التاريخ</th>
+                    <th class="search-col-details">التفاصيل</th>
+                    <th>ملاحظات</th>
+                    <th>الجهة المستفيدة</th>
+                    <th class="center">الجهة القائمة بالصرف</th>
+                    <th class="center">مصدر الاستقطاع</th>
+                    <th>المحاسب</th>
+                  </tr>
+                </thead>
+                <tbody id="search-expenses-body"></tbody>
+              </table>
+            </div>
+            <p class="search-more hidden" id="search-expenses-more">
+              تظهر أحدث 200 نتيجة فقط، أضف كلمة أخرى لتضييق البحث
+            </p>
+          </div>
+
+          <div class="search-section hidden" id="search-loans">
+            <div class="search-section-head">
+              <h3>المقبوضات</h3>
+              <span class="search-total" id="search-loans-total"></span>
+            </div>
+            <div class="table-wrap">
+              <table class="table search-table">
+                <thead>
+                  <tr>
+                    <th>المبلغ</th>
+                    <th>التاريخ</th>
+                    <th class="center">المصدر</th>
+                    <th>المحاسب</th>
+                  </tr>
+                </thead>
+                <tbody id="search-loans-body"></tbody>
+              </table>
+            </div>
+            <p class="search-more hidden" id="search-loans-more">
+              تظهر أحدث 200 نتيجة فقط، أضف كلمة أخرى لتضييق البحث
+            </p>
+          </div>
+        </div>
+
+        <div class="search-foot">
+          اضغط على أي نتيجة لفتحها للتعديل · Esc للإغلاق
+        </div>
+      </div>
+    </div>
+
+    <div class="toast noprint" id="toast" role="status"></div>
+    <div
+      class="net-overlay hidden noprint"
+      id="net-overlay"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="net-title"
+    >
+      <div class="net-box">
+        <div class="net-icon">
+          <svg
+            width="46"
+            height="46"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="1" y1="1" x2="23" y2="23"></line>
+            <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path>
+            <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path>
+            <path d="M10.71 5.05A16 16 0 0 1 22.58 9"></path>
+            <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"></path>
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+            <line x1="12" y1="20" x2="12.01" y2="20"></line>
+          </svg>
+        </div>
+        <h2 id="net-title">فقد الاتصال بالإنترنت</h2>
+        <p>
+          يحتاج البرنامج إلى الإنترنت ليعمل. سيعود للعمل تلقائياً عند عودة
+          الاتصال، وبياناتك المحفوظة آمنة.
+        </p>
+        <div class="net-wait">
+          <div class="net-spinner"></div>
+          <span>بانتظار الاتصال بالإنترنت...</span>
+        </div>
+        <button type="button" class="btn btn-danger" id="net-quit">
+          خروج من التطبيق
+        </button>
+      </div>
+    </div>
+    <div
+      class="loader hidden noprint"
+      id="loader"
+      role="status"
+      aria-live="polite"
+    >
+      <div class="loader-box">
+        <div class="spinner"></div>
+        <div class="loader-text" id="loader-text">جارٍ التحميل...</div>
+      </div>
+    </div>
+
+    <script src="lib/flatpickr.js"></script>
+
+    <!-- المشترك -->
+    <script src="js/core/app.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/app/network.js"></script>
+    <script src="js/core/dates.js"></script>
+    <script src="js/core/dom.js"></script>
+    <script src="js/core/rows.js"></script>
+    <script src="js/core/add-box.js"></script>
+    <script src="js/core/lists.js"></script>
+
+    <!-- الصفحات -->
+    <script src="js/pages/expenses.js"></script>
+    <script src="js/pages/loans.js"></script>
+    <script src="js/pages/debts.js"></script>
+    <script src="js/pages/cash.js"></script>
+    <script src="js/pages/destinations.js"></script>
+    <script src="js/pages/spenders.js"></script>
+    <script src="js/pages/summary.js"></script>
+    <script src="js/pages/expenses-report.js"></script>
+    <script src="js/pages/loans-report.js"></script>
+    <script src="js/pages/settings.js"></script>
+    <script src="js/pages/admin.js"></script>
+    <script src="js/pages/backup.js"></script>
+
+    <!-- التشغيل (يجب أن تبقى الأخيرة) -->
+    <script src="js/app/splash.js"></script>
+    <script src="js/app/nav.js"></script>
+    <script src="js/app/search.js"></script>
+    <script src="js/app/auth.js"></script>
+    <script src="js/app/main.js"></script>
+  </body>
+</html>

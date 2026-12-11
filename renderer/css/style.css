@@ -1,0 +1,1100 @@
+:root {
+    --green-color: #1f5c4d;
+    --green-soft-color: #e6f2ee;
+    --red-color: #b3402f;
+    --red-soft-color: #f8e7e4;
+    --gold-color: #b88a2a;
+    --white-color: #fff;
+    --off-white-color: #d9e0db;
+    --background-color: #eef1ed;
+    --table-head-color: #f4f7f5;
+    --zebra-color: #fafcfb;
+    --grid-color: #b7c2bc;
+    --font-color: #1d2b26;
+    --muted-color: #66756f;
+
+    --font-main: "Segoe UI", Tahoma, Arial, sans-serif;
+    --main-font-size: 15px;
+    --small-font-size: 13px;
+
+    --radius-small: 6px;
+    --radius-large: 10px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-main);
+    font-size: var(--main-font-size);
+    color: var(--font-color);
+    background-color: var(--background-color);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ---------- النافبار ---------- */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 0 16px;
+    background-color: var(--green-color);
+}
+
+.brand {
+    color: var(--white-color);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    padding: 15px 10px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: var(--off-white-color);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.nav-link:hover {
+    color: var(--white-color);
+}
+
+.nav-link.active {
+    color: var(--white-color);
+    border-bottom-color: var(--gold-color);
+}
+
+.user-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-inline-start: auto;
+    color: var(--white-color);
+    white-space: nowrap;
+}
+
+.user-name {
+    font-weight: 700;
+}
+
+/* ---------- المحتوى العام ---------- */
+main {
+    max-width: none;
+    margin: 22px auto;
+    padding: 0 20px;
+}
+
+.card {
+    margin: 0 auto 20px;
+    max-width: 1360px;
+    padding: 20px;
+    background-color: var(--white-color);
+    border: 1px solid var(--off-white-color);
+    border-radius: var(--radius-large);
+}
+
+.card h2 {
+    margin: 0 0 16px;
+    font-size: 18px;
+}
+
+.sub-title {
+    margin: 26px 0 10px;
+    font-size: 16px;
+}
+
+/* ---------- الفورمات ---------- */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px 16px;
+}
+
+.form-grid.cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.span-full {
+    grid-column: 1 / -1;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: var(--small-font-size);
+    color: var(--muted-color);
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--off-white-color);
+    border-radius: var(--radius-small);
+    font: inherit;
+    background-color: var(--white-color);
+}
+
+.field textarea {
+    resize: vertical;
+    overflow: hidden;
+    min-height: 80px;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.nav-link:focus-visible,
+.btn:focus-visible {
+    outline: 2px solid var(--gold-color);
+    outline-offset: 1px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.invalid {
+    border-color: var(--red-color) !important;
+    background-color: var(--red-soft-color) !important;
+}
+
+.form-error {
+    padding: 10px 12px;
+    border: 1px solid var(--red-color);
+    border-radius: var(--radius-small);
+    background-color: var(--red-soft-color);
+    color: var(--red-color);
+}
+
+.inline-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.inline-form .field {
+    width: 320px;
+}
+
+.inline-form+.form-error {
+    margin-top: 12px;
+}
+
+.inline-form.period-form .field {
+    width: 180px;
+}
+
+.stack {
+    display: grid;
+    gap: 14px;
+}
+
+.narrow {
+    max-width: 460px;
+    margin-inline: auto;
+}
+
+.medium {
+    max-width: 720px;
+    margin-inline: auto;
+}
+
+/* ---------- التقويم وإظهار كلمة المرور ---------- */
+.flatpickr-calendar {
+    font-family: var(--font-main);
+}
+
+.flatpickr-day.selected {
+    background-color: var(--green-color);
+    border-color: var(--green-color);
+}
+
+.date-wrap,
+.password-wrap {
+    position: relative;
+}
+
+.field .date-wrap input {
+    padding-inline-end: 38px;
+    cursor: pointer;
+}
+
+.field .password-wrap input {
+    padding-inline-end: 40px;
+}
+
+.date-icon,
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    inset-inline-end: 10px;
+    transform: translateY(-50%);
+    display: flex;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--muted-color);
+    cursor: pointer;
+}
+
+.date-icon:hover,
+.password-toggle:hover {
+    color: var(--green-color);
+}
+
+/* ---------- الأزرار ---------- */
+.btn {
+    padding: 9px 20px;
+    border: 1px solid var(--green-color);
+    border-radius: var(--radius-small);
+    background-color: var(--green-color);
+    color: var(--white-color);
+    font: inherit;
+    cursor: pointer;
+}
+
+.btn:hover {
+    opacity: .9;
+}
+
+.btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.btn-light {
+    background-color: var(--white-color);
+    color: var(--green-color);
+}
+
+.btn-danger {
+    border-color: var(--red-color);
+    background-color: var(--white-color);
+    color: var(--red-color);
+}
+
+.btn-small {
+    padding: 4px 12px;
+    font-size: var(--small-font-size);
+    white-space: nowrap;
+}
+
+.link-btn {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--green-color);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* ---------- الجداول ---------- */
+/* السكرول الأفقي داخل حاوية الجدول فقط: حقول الإدخال تبقى ثابتة،
+   وارتفاع الحاوية بحجم الشاشة فيبقى شريط السكرول ظاهراً أسفل الجدول */
+.table-wrap {
+    overflow: auto;
+    max-height: calc(100vh - 150px);
+}
+
+.table-wrap thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    box-shadow: 0 1px 0 var(--grid-color);
+}
+
+/* أقل عرض للجدول: تحته يظهر السكرول، وفوقه تتمدد الأعمدة بنفس النسبة */
+.table-wide {
+    min-width: 2600px;
+}
+
+.table-debts {
+    min-width: 1225px;
+}
+
+.table-mid {
+    min-width: 770px;
+}
+
+/* البطاقة العريضة تأخذ عرض الشاشة كاملاً */
+.card-wide {
+    max-width: none;
+}
+
+.card-wide .pay-form {
+    max-width: 1100px;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.table th,
+.table td {
+    padding: 10px;
+    text-align: right;
+    vertical-align: top;
+    border-bottom: 1px solid var(--off-white-color);
+}
+
+.table th {
+    background-color: var(--table-head-color);
+    color: var(--muted-color);
+    font-size: var(--small-font-size);
+    white-space: nowrap;
+}
+
+.table td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.table th.center,
+.table td.center {
+    text-align: center;
+}
+
+.table td.details-cell {
+    white-space: pre-wrap;
+}
+
+.table td.num-cell {
+    font-weight: 700;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.table td.date-cell {
+    white-space: nowrap;
+}
+
+.table td.money-cell {
+    direction: ltr;
+    text-align: right;
+    font-weight: 700;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.table td.party-cell,
+.table td.actions-cell {
+    text-align: center;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background-color: var(--zebra-color);
+}
+
+.table tbody tr:hover {
+    background-color: var(--table-head-color);
+}
+
+.table tr.opening-row td {
+    background-color: var(--table-head-color);
+    font-weight: 700;
+}
+
+.table tfoot td {
+    background-color: var(--table-head-color);
+    border-top: 2px solid var(--off-white-color);
+    font-weight: 700;
+}
+
+.grid-table th,
+.grid-table td {
+    border: 1px solid var(--grid-color);
+}
+
+.row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.actions-cell .row-actions {
+    justify-content: center;
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background-color: var(--table-head-color);
+    color: var(--muted-color);
+    font-size: var(--small-font-size);
+}
+
+/* شارة الجهة القائمة بالصرف */
+.party-badge {
+    display: inline-block;
+    max-width: 100%;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background-color: var(--green-soft-color);
+    border: 1px solid var(--green-color);
+    color: var(--green-color);
+    font-size: var(--small-font-size);
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.negative {
+    color: var(--red-color);
+    font-weight: 700;
+}
+
+/* ---------- عروض الأعمدة (بكسل) ---------- */
+/* المصروفات (القائمة والكشف) */
+.col-e-receipt {
+    width: 80px;
+}
+
+.col-e-amount {
+    width: 60px;
+}
+
+.col-e-paid {
+    width: 60px;
+}
+
+.col-e-rem {
+    width: 60px;
+}
+
+.col-e-date {
+    width: 80px;
+}
+
+.col-e-details {
+    width: 400px;
+}
+
+.col-e-note {
+    width: 130px;
+}
+
+.col-e-dest {
+    width: 130px;
+}
+
+.col-e-spender {
+    width: 140px;
+}
+
+.col-e-acc {
+    width: 100px;
+}
+
+.col-e-actions {
+    width: 120px;
+}
+
+/* الديون */
+.col-debt-name {
+    width: 60%;
+}
+
+.col-debt-total {
+    width: 40%;
+}
+
+.col-d-receipt {
+    width: 80px;
+}
+
+.col-d-amount {
+    width: 110px;
+}
+
+.col-d-paid {
+    width: 110px;
+}
+
+.col-d-rem {
+    width: 100px;
+}
+
+.col-d-date {
+    width: 95px;
+}
+
+.col-d-details {
+    width: 340px;
+}
+
+.col-d-spender {
+    width: 150px;
+}
+
+.col-d-acc {
+    width: 110px;
+}
+
+.col-d-actions {
+    width: 110px;
+}
+
+.medium-field {
+    max-width: 360px;
+}
+
+.pay-form {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--off-white-color);
+}
+
+/* المقبوضات (القائمة والكشف) */
+.col-l-amount {
+    width: 18%;
+}
+
+.col-l-date {
+    width: 15%;
+}
+
+.col-l-funder {
+    width: 29%;
+}
+
+.col-l-acc {
+    width: 17%;
+}
+
+.col-l-actions {
+    width: 21%;
+}
+
+/* قوائم الجهات */
+.col-n-name {
+    width: 40%;
+}
+
+.col-n-count {
+    width: 18%;
+}
+
+.col-n-total {
+    width: 24%;
+}
+
+.col-n-actions {
+    width: 18%;
+}
+
+/* القاصة وكشفها */
+.col-cash-type {
+    width: 34%;
+}
+
+.col-cash-num {
+    width: 22%;
+}
+
+.col-cr-date {
+    width: 12%;
+}
+
+.col-cr-text {
+    width: 40%;
+}
+
+.col-cr-in {
+    width: 16%;
+}
+
+.col-cr-out {
+    width: 16%;
+}
+
+.col-cr-bal {
+    width: 16%;
+}
+
+/* الخلاصة وكشف الجهات القائمة بالصرف */
+.col-sum-name {
+    width: 50%;
+}
+
+.col-sum-count {
+    width: 20%;
+}
+
+.col-sum-total {
+    width: 30%;
+}
+
+/* المحاسبون */
+.col-acc-name {
+    width: 40%;
+}
+
+.col-acc-user {
+    width: 30%;
+}
+
+.col-acc-actions {
+    width: 30%;
+}
+
+/* ---------- القاصة والخلاصة ---------- */
+.cash-hint {
+    margin: 0 0 14px;
+    color: var(--muted-color);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.stat {
+    padding: 16px 20px;
+    background-color: var(--white-color);
+    border: 1px solid var(--off-white-color);
+    border-radius: var(--radius-large);
+}
+
+.stat-label {
+    display: block;
+    font-size: var(--small-font-size);
+    color: var(--muted-color);
+}
+
+.stat-value {
+    display: block;
+    margin-top: 6px;
+    font-size: 24px;
+}
+
+.stat-main {
+    background-color: var(--green-color);
+    border-color: var(--green-color);
+}
+
+.stat-main .stat-label {
+    color: var(--off-white-color);
+}
+
+.stat-main .stat-value {
+    color: var(--white-color);
+}
+
+.summary-hint {
+    margin: 0 0 20px;
+    color: var(--muted-color);
+}
+
+/* ---------- الكشوفات ---------- */
+.report-form {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px 16px;
+    align-items: end;
+}
+
+.report-form+div {
+    margin-top: 12px;
+}
+
+.group-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: var(--small-font-size);
+    color: var(--muted-color);
+}
+
+.mode-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.mode-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid var(--off-white-color);
+    border-radius: var(--radius-small);
+    background-color: var(--table-head-color);
+    cursor: pointer;
+}
+
+.mode-option:has(input:checked) {
+    border-color: var(--green-color);
+    background-color: var(--green-soft-color);
+    color: var(--green-color);
+    font-weight: 600;
+}
+
+.mode-option input {
+    margin: 0;
+    accent-color: var(--green-color);
+}
+
+.check-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.check-item input {
+    width: auto;
+    margin: 0;
+}
+
+.check-actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.report-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.report-head h2 {
+    margin: 0;
+}
+
+.report-sub {
+    margin: 4px 0 0;
+    color: var(--muted-color);
+}
+
+.report-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+/* ---------- رسالة التأكيد ---------- */
+.toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    z-index: 100;
+    min-width: 260px;
+    max-width: 80%;
+    padding: 12px 22px;
+    border-radius: var(--radius-small);
+    background-color: var(--green-color);
+    color: var(--white-color);
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 10px);
+    transition: opacity .25s, transform .25s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.toast-error {
+    background-color: var(--red-color);
+}
+
+/* ---------- تسجيل الدخول ---------- */
+.login-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 380px;
+    margin: auto 0;
+    padding: 32px;
+    background-color: var(--white-color);
+    border: 1px solid var(--off-white-color);
+    border-radius: var(--radius-large);
+}
+
+.login-box h1 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    text-align: center;
+    color: var(--green-color);
+}
+
+.login-box p {
+    margin: 0 0 22px;
+    text-align: center;
+    color: var(--muted-color);
+}
+
+.login-box .btn {
+    width: 100%;
+    padding: 10px 20px;
+}
+
+.login-credit {
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid var(--off-white-color);
+    text-align: center;
+    font-size: 16px;
+    color: var(--muted-color);
+}
+
+.login-credit strong {
+    font-size: 18px;
+    color: var(--green-color);
+}
+
+/* ---------- الطباعة: بالعرض، الصفحة المعروضة فقط ---------- */
+@page {
+    size: A4 landscape;
+    margin: 10mm;
+}
+
+@media print {
+
+    .navbar,
+    .noprint,
+    .toast {
+        display: none !important;
+    }
+
+    body {
+        background-color: #fff;
+        color: #000;
+    }
+
+    main {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .card {
+        border: 0;
+        padding: 0;
+        max-width: none;
+    }
+
+    .table-wrap {
+        overflow: visible;
+        max-height: none;
+    }
+
+    .table-wrap thead th {
+        position: static;
+        box-shadow: none;
+    }
+
+    .table-wide,
+    .table-debts,
+    .table-mid {
+        min-width: 0;
+    }
+
+    .report-head h2 {
+        font-size: 18px;
+    }
+
+    .report-sub,
+    .cash-hint,
+    .summary-hint {
+        color: #000;
+    }
+
+    .grid-table {
+        font-size: 12px;
+    }
+
+    .grid-table th,
+    .grid-table td {
+        border: 1px solid #000;
+        color: #000;
+    }
+
+    .grid-table tbody tr {
+        background-color: #fff !important;
+    }
+
+    .grid-table th,
+    .grid-table tfoot td {
+        background-color: #e9eeeb;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .grid-table tr.opening-row td {
+        background-color: #f3f5f4;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* الجهة القائمة بالصرف تُطبع كنص عادي بدون شارة */
+    .grid-table .party-badge {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: #000;
+        font-size: inherit;
+        font-weight: 400;
+    }
+
+    .grid-table .negative {
+        color: #000;
+    }
+
+    .stat,
+    .stat-main {
+        background: #fff;
+        border: 1px solid #000;
+    }
+
+    .stat-main .stat-label,
+    .stat-main .stat-value {
+        color: #000;
+    }
+
+    /* كشف المصروفات بعد إخفاء الأزرار */
+    .col-e-receipt {
+        width: 7%;
+    }
+
+    .col-e-amount {
+        width: 9%;
+    }
+
+    .col-e-paid {
+        width: 9%;
+    }
+
+    .col-e-rem {
+        width: 9%;
+    }
+
+    .col-e-date {
+        width: 8%;
+    }
+
+    .col-e-details {
+        width: 22%;
+    }
+
+    .col-e-note {
+        width: 10%;
+    }
+
+    .col-e-dest {
+        width: 10%;
+    }
+
+    .col-e-spender {
+        width: 10%;
+    }
+
+    .col-e-acc {
+        width: 6%;
+    }
+
+    /* كشف المقبوضات بعد إخفاء الأزرار */
+    .col-l-amount {
+        width: 18%;
+    }
+
+    .col-l-date {
+        width: 16%;
+    }
+
+    .col-l-funder {
+        width: 38%;
+    }
+
+    .col-l-acc {
+        width: 28%;
+    }
+
+    /* تسديد الديون بعد إخفاء عمود التسديد */
+    .col-d-receipt {
+        width: 9%;
+    }
+
+    .col-d-amount {
+        width: 11%;
+    }
+
+    .col-d-paid {
+        width: 11%;
+    }
+
+    .col-d-rem {
+        width: 11%;
+    }
+
+    .col-d-date {
+        width: 10%;
+    }
+
+    .col-d-details {
+        width: 26%;
+    }
+
+    .col-d-spender {
+        width: 14%;
+    }
+
+    .col-d-acc {
+        width: 8%;
+    }
+
+    .grid-table thead {
+        display: table-header-group;
+    }
+
+    /* يتكرر الرأس في كل صفحة */
+    .grid-table tfoot {
+        display: table-row-group;
+    }
+
+    /* المجموع في آخر صفحة فقط */
+    .grid-table tr {
+        break-inside: avoid;
+    }
+}

@@ -1,0 +1,284 @@
+/* start search.css */
+/* ===== شريط البحث في النافبار ===== */
+.nav-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 1 230px;
+  min-width: 150px;
+  margin-inline-start: auto;
+}
+
+.nav-search + .user-box {
+  margin-inline-start: 0;
+}
+
+.nav-search-icon {
+  position: absolute;
+  inset-inline-start: 11px;
+  color: #cfe0d9;
+  pointer-events: none;
+}
+
+.nav-search input {
+  width: 100%;
+  padding: 8px 34px 8px 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  outline: none;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.nav-search input::placeholder {
+  color: #cfe0d9;
+}
+
+.nav-search input:focus {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: var(--gold);
+}
+
+/* ===== نافذة نتائج البحث ===== */
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 950; /* فوق شاشة البداية */
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 4vh 2vw;
+  background: rgba(15, 35, 29, 0.55);
+  backdrop-filter: blur(2px);
+  animation: search-fade 0.15s ease-out;
+}
+
+body.search-open {
+  overflow: hidden;
+}
+
+.search-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(1500px, 96vw);
+  max-height: 92vh;
+  background: var(--white);
+  border-radius: var(--radius-l);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  animation: search-pop 0.18s ease-out;
+}
+
+.search-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  background: linear-gradient(180deg, var(--green), var(--green-dark));
+}
+
+.search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.search-field-icon {
+  position: absolute;
+  inset-inline-start: 14px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.search-field input {
+  width: 100%;
+  padding: 13px 48px 13px 48px;
+  font: inherit;
+  font-size: 17px;
+  color: var(--text);
+  background: var(--white);
+  border: 2px solid transparent;
+  border-radius: var(--radius-s);
+  outline: none;
+}
+
+.search-field input:focus {
+  border-color: var(--gold);
+}
+
+.search-spinner {
+  position: absolute;
+  inset-inline-end: 14px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid var(--green-soft);
+  border-top-color: var(--green);
+  animation: spin 0.8s linear infinite;
+}
+
+.search-close {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+
+.search-close:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.search-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 10px 18px 0;
+  background: var(--head);
+  border-bottom: 1px solid var(--line);
+}
+
+.search-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+}
+
+.search-tab:hover {
+  color: var(--green);
+}
+
+.search-tab.active {
+  color: var(--green-dark);
+  border-bottom-color: var(--gold);
+}
+
+.search-count {
+  min-width: 24px;
+  padding: 1px 8px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--green);
+  background: var(--green-soft);
+  border-radius: 999px;
+}
+
+.search-tab.active .search-count {
+  color: var(--white);
+  background: var(--green);
+}
+
+.search-body {
+  flex: 1;
+  min-height: 200px;
+  padding: 16px 18px;
+  overflow: auto;
+  background: var(--bg);
+}
+
+.search-message {
+  padding: 60px 20px;
+  font-size: 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.search-section + .search-section {
+  margin-top: 22px;
+}
+
+.search-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.search-section-head h3 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--green-dark);
+}
+
+.search-total {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* الجدول داخل النافذة: السكرول للنافذة كلها وليس للجدول */
+.search-section .table-wrap {
+  max-height: none;
+}
+
+.search-table {
+  table-layout: auto;
+}
+
+.search-table th.search-col-details {
+  min-width: 260px;
+}
+
+.search-table tbody tr {
+  cursor: pointer;
+}
+
+.search-table tbody tr:hover td {
+  background: var(--green-hover);
+}
+
+.search-table mark {
+  padding: 0 2px;
+  color: inherit;
+  background: #ffe38a;
+  border-radius: 3px;
+}
+
+.search-more {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--gold-dark);
+}
+
+.search-foot {
+  padding: 9px 18px;
+  font-size: 13px;
+  color: var(--muted);
+  background: var(--head);
+  border-top: 1px solid var(--line);
+}
+
+@keyframes search-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes search-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.99);
+  }
+}
+/* end search.css */

@@ -1,0 +1,92 @@
+/* start scrollbar.css — شريط تمرير مخصص (يوضع في آخر base.css أو في ملف مستقل) */
+:root {
+    --sb-size: 14px;
+    --sb-track: #eef2f0;
+    --sb-thumb: #1f5c4d;
+    --sb-thumb-hover: #b88a2a;
+}
+
+::-webkit-scrollbar {
+    width: var(--sb-size);
+    height: var(--sb-size);
+}
+
+::-webkit-scrollbar-track {
+    background: var(--sb-track);
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 1px rgba(31, 92, 77, 0.08);
+}
+
+/* المقبض: أخضر مع حواف شفافة ليبدو نحيفاً ومستديراً */
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #2a7a66, var(--sb-thumb));
+    border-radius: 10px;
+    border: 3px solid var(--sb-track);
+    min-height: 40px;
+    min-width: 40px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #d1a13a, var(--sb-thumb-hover));
+}
+
+::-webkit-scrollbar-thumb:active {
+    background: #8f6a1c;
+}
+
+::-webkit-scrollbar-corner {
+    background: var(--sb-track);
+}
+
+/* الأسهم: مرسومة بالتدرجات (بدون صور) لتعمل حتى مع سياسة الأمان CSP */
+::-webkit-scrollbar-button:single-button {
+    display: block !important;
+    width: var(--sb-size);
+    height: var(--sb-size);
+    background-color: var(--sb-track);
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-button:single-button:vertical {
+    background-size: 8px 5px;
+}
+
+::-webkit-scrollbar-button:single-button:horizontal {
+    background-size: 5px 8px;
+}
+
+::-webkit-scrollbar-button:single-button:vertical:decrement {
+    background-image: conic-gradient(from 140deg at 50% 0%, #1f5c4d 0 80deg, transparent 80deg);
+}
+
+::-webkit-scrollbar-button:single-button:vertical:increment {
+    background-image: conic-gradient(from 320deg at 50% 100%, #1f5c4d 0 80deg, transparent 80deg);
+}
+
+::-webkit-scrollbar-button:single-button:horizontal:decrement {
+    background-image: conic-gradient(from 50deg at 0% 50%, #1f5c4d 0 80deg, transparent 80deg);
+}
+
+::-webkit-scrollbar-button:single-button:horizontal:increment {
+    background-image: conic-gradient(from 230deg at 100% 50%, #1f5c4d 0 80deg, transparent 80deg);
+}
+
+::-webkit-scrollbar-button:single-button:vertical:decrement:hover {
+    background-image: conic-gradient(from 140deg at 50% 0%, #b88a2a 0 80deg, transparent 80deg);
+}
+
+::-webkit-scrollbar-button:single-button:vertical:increment:hover {
+    background-image: conic-gradient(from 320deg at 50% 100%, #b88a2a 0 80deg, transparent 80deg);
+}
+
+::-webkit-scrollbar-button:single-button:horizontal:decrement:hover {
+    background-image: conic-gradient(from 50deg at 0% 50%, #b88a2a 0 80deg, transparent 80deg);
+}
+
+::-webkit-scrollbar-button:single-button:horizontal:increment:hover {
+    background-image: conic-gradient(from 230deg at 100% 50%, #b88a2a 0 80deg, transparent 80deg);
+}
+
+/* end scrollbar.css */
