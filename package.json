@@ -33,7 +33,7 @@
   },
   "build": {
     "appId": "iq.college.expenses",
-    "productName": "CollegeExpenses",
+    "productName": "expenses",
     "asar": true,
     "directories": {
       "output": "dist",
